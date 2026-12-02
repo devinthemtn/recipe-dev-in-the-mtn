@@ -1,11 +1,12 @@
 <script>
 	import CoffeeGuideCard from '$lib/components/CoffeeGuideCard.svelte';
-	import DraftBadge from '$lib/components/DraftBadge.svelte';
-	import { resolve } from '$app/paths';
+	import CoffeeGuideSeriesList from '$lib/components/CoffeeGuideSeriesList.svelte';
+	import { coffeeGuideSeriesHref } from '$lib/coffeeGuideHref.js';
 
 	let { data } = $props();
 </script>
 
+<!-- eslint-disable svelte/no-navigation-without-resolve -- coffeeGuideHref() and coffeeGuideSeriesHref() call resolve() -->
 <svelte:head>
 	<title>Coffee Guides | Mountain Kitchen</title>
 	<meta
@@ -41,61 +42,16 @@
 				<div
 					class="mb-4 flex items-baseline justify-between gap-4 border-b border-stone-200 pb-2 dark:border-stone-800"
 				>
-					<h2 class="text-xl font-semibold text-stone-900 dark:text-stone-50">{s.name}</h2>
+					<h2 class="text-xl font-semibold text-stone-900 dark:text-stone-50">
+						<a href={coffeeGuideSeriesHref(s.id)} class="hover:underline">{s.name}</a>
+					</h2>
 					<p class="shrink-0 text-sm text-stone-500">
 						{s.parts.length}
 						{s.parts.length === 1 ? 'part' : 'parts'}{s.overview ? ' + overview' : ''}
 					</p>
 				</div>
 
-				{#if s.overview}
-					<a
-						href={resolve('/coffee/guides/[slug]', { slug: s.overview.slug })}
-						class="block rounded-lg border-2 border-stone-300 bg-stone-50 p-5 hover:border-stone-500 dark:border-stone-700 dark:bg-stone-900 dark:hover:border-stone-500"
-					>
-						<p class="mb-1 text-xs font-semibold tracking-wide text-stone-500 uppercase">
-							Start here · Overview
-						</p>
-						<h3 class="text-lg font-semibold text-stone-900 dark:text-stone-100">
-							{s.overview.title}<DraftBadge draft={s.overview.draft} />
-						</h3>
-						<p class="mt-1 text-sm text-stone-600 dark:text-stone-400">
-							{s.overview.description}
-						</p>
-					</a>
-				{/if}
-
-				{#if s.parts.length}
-					<ol
-						class="mt-3 space-y-3 {s.overview
-							? 'ml-4 border-l-2 border-stone-200 pl-5 sm:ml-6 sm:pl-6 dark:border-stone-800'
-							: ''}"
-					>
-						{#each s.parts as guide (guide.slug)}
-							<li>
-								<a
-									href={resolve('/coffee/guides/[slug]', { slug: guide.slug })}
-									class="flex gap-4 rounded-lg border border-stone-200 p-4 hover:border-stone-400 dark:border-stone-800 dark:hover:border-stone-600"
-								>
-									<span
-										aria-hidden="true"
-										class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-stone-100 text-sm font-semibold text-stone-600 dark:bg-stone-800 dark:text-stone-300"
-										>{guide.part}</span
-									>
-									<span class="min-w-0">
-										<span class="sr-only">Part {guide.part}: </span>
-										<span class="block font-semibold text-stone-900 dark:text-stone-100">
-											{guide.title}<DraftBadge draft={guide.draft} />
-										</span>
-										<span class="mt-1 block text-sm text-stone-600 dark:text-stone-400"
-											>{guide.description}</span
-										>
-									</span>
-								</a>
-							</li>
-						{/each}
-					</ol>
-				{/if}
+				<CoffeeGuideSeriesList overview={s.overview} parts={s.parts} />
 			</section>
 		{/each}
 

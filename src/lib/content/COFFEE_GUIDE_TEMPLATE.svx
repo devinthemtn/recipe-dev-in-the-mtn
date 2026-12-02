@@ -1,7 +1,11 @@
 ---
-# Copy this file into src/lib/content/coffee/guides/ and rename it to a
-# lowercase-hyphenated slug, e.g. "dialing-in-pour-over.svx" — the filename
-# becomes the URL: /coffee/guides/dialing-in-pour-over
+# Copy this file into its series' folder in src/lib/content/coffee/guides/ and
+# rename it to a lowercase-hyphenated slug, e.g.
+# guides/brewing-basics/dialing-in-pour-over.svx — the folder and filename become
+# the URL: /coffee/guides/brewing-basics/dialing-in-pour-over
+# The series' own page, listing all its guides, is at /coffee/guides/brewing-basics
+# A guide that isn't part of a series goes directly in guides/ instead, and is
+# served at /coffee/guides/<slug>.
 
 title: "Guide Title"
 description: "One or two sentences on what the guide covers, shown on the guide card."
@@ -9,9 +13,10 @@ date: "2026-11-05"
 tags: ["guide"] # e.g. guide, beans, brewing, espresso, gear
 # draft: true # uncomment to hide the guide until it's ready
 
-# Optional: guides that share a `series` name get a "More in this series" box
-# at the bottom, listed by `part`. Use part 0 for the overview that ties them
-# together, and 1, 2, 3… for the rest.
+# For a guide in a series folder: `series` is the series' display name (keep it
+# the same across the folder), and `part` orders the guides on the series page
+# and in the "More in this series" box. Use part 0 for the overview that ties
+# them together, and 1, 2, 3… for the rest.
 # series: "Understanding Coffee Beans"
 # part: 1
 ---

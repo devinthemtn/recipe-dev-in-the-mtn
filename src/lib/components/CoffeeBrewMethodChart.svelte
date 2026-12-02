@@ -1,5 +1,5 @@
 <script>
-	import { resolve } from '$app/paths';
+	import { coffeeGuideHref } from '$lib/coffeeGuideHref.js';
 
 	// Compares the common home brew methods on a rough 1–5 scale. Like the roast
 	// chart, the scores show tendencies, not measurements: a $40 drip machine and
@@ -52,11 +52,12 @@
 	];
 </script>
 
+<!-- eslint-disable svelte/no-navigation-without-resolve -- coffeeGuideHref() and coffeeGuideSeriesHref() call resolve() -->
 <figure class="not-prose my-8">
 	<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 		{#each methods as method (method.name)}
 			<a
-				href={resolve('/coffee/guides/[slug]', { slug: method.slug })}
+				href={coffeeGuideHref({ seriesId: 'brew-methods', slug: method.slug })}
 				class="block rounded-lg border border-stone-200 p-4 transition-colors hover:border-stone-400 dark:border-stone-800 dark:hover:border-stone-600"
 			>
 				<p class="font-semibold text-stone-900 dark:text-stone-100">{method.name}</p>

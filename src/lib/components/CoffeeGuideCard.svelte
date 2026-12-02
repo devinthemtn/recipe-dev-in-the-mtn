@@ -1,13 +1,14 @@
 <script>
 	import DraftBadge from '$lib/components/DraftBadge.svelte';
-	import { resolve } from '$app/paths';
+	import { coffeeGuideHref } from '$lib/coffeeGuideHref.js';
 
 	/** @type {{ guide: { slug: string } & Record<string, any> }} */
 	let { guide } = $props();
 </script>
 
+<!-- eslint-disable svelte/no-navigation-without-resolve -- coffeeGuideHref() and coffeeGuideSeriesHref() call resolve() -->
 <a
-	href={resolve('/coffee/guides/[slug]', { slug: guide.slug })}
+	href={coffeeGuideHref(guide)}
 	class="block rounded-lg border border-stone-200 p-5 hover:border-stone-400 dark:border-stone-800 dark:hover:border-stone-600"
 >
 	{#if guide.series}

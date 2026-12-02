@@ -101,7 +101,7 @@ export function getRecentVideos(count) {
 	return videos
 		.filter((v) => isVisible(v))
 		.map((v) => ({ ...v, id: youtubeId(v.url) }))
-		.sort((a, b) => new Date(b.date ?? 0) - new Date(a.date ?? 0))
+		.sort((a, b) => new Date(b.date ?? 0).getTime() - new Date(a.date ?? 0).getTime())
 		.slice(0, count);
 }
 

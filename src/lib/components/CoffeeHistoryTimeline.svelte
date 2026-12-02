@@ -1,5 +1,5 @@
 <script>
-	import { resolve } from '$app/paths';
+	import { coffeeGuideHref } from '$lib/coffeeGuideHref.js';
 	import { historyEras } from '$lib/content/coffee/historyEras.js';
 
 	// Key events for each era of the "A History of Coffee" series, in the same order
@@ -60,6 +60,7 @@
 	const eras = historyEras.map((era, i) => ({ ...era, events: eventsByEra[i] }));
 </script>
 
+<!-- eslint-disable svelte/no-navigation-without-resolve -- coffeeGuideHref() and coffeeGuideSeriesHref() call resolve() -->
 <figure class="not-prose my-8">
 	<ol class="space-y-4">
 		{#each eras as era (era.slug)}
@@ -71,7 +72,7 @@
 						<p class="text-sm text-stone-600 dark:text-stone-400">{era.where}</p>
 					</div>
 					<a
-						href={resolve('/coffee/guides/[slug]', { slug: era.slug })}
+						href={coffeeGuideHref({ seriesId: 'a-history-of-coffee', slug: era.slug })}
 						class="text-sm text-stone-700 underline decoration-stone-300 underline-offset-2 hover:text-stone-900 dark:text-stone-300 dark:decoration-stone-600 dark:hover:text-stone-100 print:hidden"
 						>Read part {era.part}<span class="sr-only">: {era.name}</span> →</a
 					>
