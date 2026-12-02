@@ -14,7 +14,8 @@ export const showDrafts = import.meta.env.DEV && import.meta.env.VITE_SHOW_DRAFT
  * @param {unknown} date
  */
 function day(date) {
-	if (date instanceof Date) return isNaN(date.getTime()) ? undefined : date.toISOString().slice(0, 10);
+	if (date instanceof Date)
+		return isNaN(date.getTime()) ? undefined : date.toISOString().slice(0, 10);
 	if (typeof date !== 'string') return undefined;
 	const match = date.trim().match(/^\d{4}-\d{2}-\d{2}/);
 	if (match) return match[0];

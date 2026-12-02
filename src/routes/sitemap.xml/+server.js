@@ -2,6 +2,7 @@ import { getAllPosts } from '$lib/content/blog.js';
 import {
 	getAllCoffeeGuides,
 	getAllCoffeeProducts,
+	getCoffeeGuideSeries,
 	getAllCoffeeReviews
 } from '$lib/content/coffee.js';
 import { getAllIngredients } from '$lib/content/ingrts.js';
@@ -24,7 +25,24 @@ const sections = [
 	...(showCoffee
 		? [
 				{ path: '/coffee/reviews/', items: getAllCoffeeReviews() },
-				{ path: '/coffee/guides/', items: getAllCoffeeGuides() },
+				{
+					path: '/coffee/guides/',
+					// Series pages, plus every guide at its path under its series folder.
+					/** @type {Array<{ slug: string, date?: string }>} */
+					items: [
+						...getCoffeeGuideSeries().map((s) => ({
+							slug: s.id,
+							date: s.guides
+								.map((g) => g.date)
+								.sort()
+								.pop()
+						})),
+						...getAllCoffeeGuides().map((g) => ({
+							...g,
+							slug: g.seriesId ? `${g.seriesId}/${g.slug}` : g.slug
+						}))
+					]
+				},
 				{ path: '/coffee/products/', items: getAllCoffeeProducts() }
 			]
 		: [])

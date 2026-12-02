@@ -16,12 +16,12 @@ function latestGuides(count) {
 	const seen = new Set();
 	const picks = [];
 	for (const guide of guides) {
-		const key = guide.series ?? guide.slug;
+		const key = guide.seriesId ?? guide.slug;
 		if (seen.has(key)) continue;
 		seen.add(key);
-		const lead = guide.series
+		const lead = guide.seriesId
 			? guides
-					.filter((g) => g.series === guide.series)
+					.filter((g) => g.seriesId === guide.seriesId)
 					.sort((a, b) => (a.part ?? 0) - (b.part ?? 0))[0]
 			: guide;
 		picks.push(lead);

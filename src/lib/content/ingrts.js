@@ -3,21 +3,31 @@
 // while the rendered component for a single ingredient is loaded on demand.
 import { isVisible } from './drafts.js';
 
-const metaModules = import.meta.glob('/src/lib/content/ingrts/*.svx', { eager: true });
-const componentModules = import.meta.glob('/src/lib/content/ingrts/*.svx');
+/** @typedef {import('./types').SvxModule} SvxModule */
 
+const metaModules = /** @type {Record<string, SvxModule>} */ (
+	import.meta.glob('/src/lib/content/ingrts/*.svx', { eager: true })
+);
+const componentModules = /** @type {Record<string, () => Promise<SvxModule>>} */ (
+	import.meta.glob('/src/lib/content/ingrts/*.svx')
+);
+
+/** @param {string} path */
 function slugFromPath(path) {
-	return path
-		.split('/')
-		.pop()
-		.replace(/\.svx$/, '');
+	return (path.split('/').pop() ?? '').replace(/\.svx$/, '');
 }
 
 /** @returns {Array<{ slug: string } & Record<string, any>>} */
 export function getAllIngredients() {
 	return Object.entries(metaModules)
 		.filter(([, mod]) => isVisible(mod.metadata))
-		.map(([path, mod]) => ({ slug: slugFromPath(path), ...mod.metadata }))
+		.map(
+			([path, mod]) =>
+				/** @type {{ slug: string } & Record<string, any>} */ ({
+					slug: slugFromPath(path),
+					...mod.metadata
+				})
+		)
 		.sort((a, b) => a.title.localeCompare(b.title));
 }
 

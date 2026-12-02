@@ -5,8 +5,10 @@ Ideas for new guide series in the coffee section. The existing series is
 
 ## How to add a guide
 
-1. Copy `src/lib/content/COFFEE_GUIDE_TEMPLATE.svx` into `src/lib/content/coffee/guides/`
-   and rename it to a lowercase-hyphenated slug (the filename becomes the URL).
+1. Copy `src/lib/content/COFFEE_GUIDE_TEMPLATE.svx` into the series' folder,
+   `src/lib/content/coffee/guides/<series>/` (make a new folder for a new series),
+   and rename it to a lowercase-hyphenated slug. The URL is
+   `/coffee/guides/<series>/<slug>/`, and `/coffee/guides/<series>/` lists the series.
 2. Set `series` to the series name and `part` to its order. Part 0 is the overview.
 3. Keep `draft: true` until it's ready.
 4. Charts go in `src/lib/components/Coffee*Chart.svelte` (see `CoffeeRoastChart.svelte`
@@ -36,7 +38,7 @@ Ideas for new guide series in the coffee section. The existing series is
   - good for darker roasts
 - [x] **AeroPress:** standard and inverted methods
   - simple
-  - good quality 
+  - good quality
   - uniqe method that isn't quite like anything else since its a bit of immersion, pour over, and pressure
 - [x] **Cold brew:** ratios, steep times, and storing concentrate
   - simple
@@ -49,10 +51,10 @@ Ideas for new guide series in the coffee section. The existing series is
       automatic pour-over machine reviews
   - quick
   - easy
-  - dependable for consistency 
+  - dependable for consistency
 - [x] **espresso**
-  - whole different game 
-  - effort 
+  - whole different game
+  - effort
   - time
   - expense
 
@@ -73,7 +75,8 @@ Ideas for new guide series in the coffee section. The existing series is
       counts. **No almond-based options.**
 - [x] **Frothing milk at home:** frothers and techniques; link to the milk foamer video in
       `src/lib/content/coffee/videos.js`
-`
+      `
+
 ## Open questions
 
 - write in my own voice

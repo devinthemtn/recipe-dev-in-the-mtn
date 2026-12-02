@@ -2,7 +2,9 @@
 	import { page } from '$app/state';
 
 	// Display names for URL segments. A segment not listed here is a slug, and
-	// its crumb uses the page's frontmatter title (or a tidied-up slug).
+	// its crumb uses the page's frontmatter title, a label the page's load passes
+	// in `crumbLabels` (e.g. a guide series' name), or a tidied-up slug.
+	/** @type {Record<string, string>} */
 	const labels = {
 		recipes: 'Recipes',
 		ingrts: 'Ingredients',
@@ -35,7 +37,11 @@
 			const last = i === segments.length - 1;
 			return {
 				href: `${home}${segments.slice(0, i + 1).join('/')}/`,
-				label: (last && page.data.meta?.title) || labels[segment] || prettify(segment)
+				label:
+					(last && page.data.meta?.title) ||
+					page.data.crumbLabels?.[segment] ||
+					labels[segment] ||
+					prettify(segment)
 			};
 		});
 	});

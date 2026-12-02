@@ -12,12 +12,13 @@
 
 	let { children } = $props();
 
+	/** @type {Array<{ path: '/' | '/recipes' | '/ingrts' | '/prods' | '/coffee' | '/blog', label: string }>} */
 	const nav = [
 		{ path: '/', label: 'Home' },
 		{ path: '/recipes', label: 'Recipes' },
 		{ path: '/ingrts', label: 'Ingredients' },
 		{ path: '/prods', label: 'Products' },
-		...(showCoffee ? [{ path: '/coffee', label: 'Coffee' }] : []),
+		...(showCoffee ? [{ path: /** @type {const} */ ('/coffee'), label: 'Coffee' }] : []),
 		{ path: '/blog', label: 'Blog' }
 	];
 
