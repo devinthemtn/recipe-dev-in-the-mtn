@@ -1,0 +1,61 @@
+---
+title: "Lentil Taco Meat"
+description: "Our family's go-to taco meat, stretched with soft red lentils and ground flax in place of the flour. It's still saucy and well seasoned, and 1 lb of beef now feeds six."
+date: "2026-12-06"
+draft: false
+tags: ["dinner", "weeknight", "gluten-free", "diabetic-friendly", "high-protein", "budget", "make-ahead"]
+prepTime: "5 min"
+cookTime: "10-12 min"
+totalTime: "20 min"
+servings: 6
+nutrition:
+  calories: 240
+  carbs: "9g"
+  fiber: "3g"
+  sugar: "1g"
+  protein: "17g"
+  fat: "15g"
+  sodium: "370mg"
+---
+
+## Ingredients
+
+### Meat
+
+- 1 lb (454g) 85/15 ground beef
+- 1 cup (200g) soft-cooked (thick) [split red lentils](/recipes/split-red-lentils/), cooled
+- 1 tbsp (7g) ground flaxseed
+
+### Spices
+
+- 1 tbsp + 1 tsp (11g) chili powder
+- 3/4 tsp (4.5g) salt, plus more to taste
+- 1/2 tsp (1g) dried minced onion
+- 1/2 tsp (1g) smoked or regular paprika
+- 1/4 tsp onion powder
+- 1/4 tsp garlic powder
+- 1/4 tsp ground cumin
+
+### To cook
+
+- 1/3 cup (80g) water
+
+## Instructions
+
+1. In a large bowl, mash the lentils a little with a fork, then stir in the ground flax and all of the spices until evenly mixed.
+2. Add the ground beef. Mix well with your hands, the same way you would for meatloaf, until the lentils and spices are worked all the way through the meat.
+3. Pour the water into a large skillet and bring it to a simmer over medium heat. Add the meat mixture.
+4. Cook, stirring occasionally and breaking up any large chunks, for 10-12 minutes, until the meat is no longer pink and the liquid has cooked down into a thick sauce that clings to the meat.
+5. Taste and add more salt if needed. If it looks dry, stir in a splash of water. If it's too loose, let it cook a few more minutes uncovered.
+
+## Notes
+
+- **Yield:** About 4 cups, 6 servings. Nutrition is per serving (about 2/3 cup), estimated from raw ingredients with unsalted lentils. Some fat cooks out, so actual fat and calories run a little lower. Doesn't include tortillas or toppings.
+- **Why lentils:** Mixing soft-cooked split red lentils into the raw meat works the same way it does in my [Lentil & Flax Meatloaf](/recipes/lentil-flax-meatloaf/). They melt into the beef, so they cook up as part of the crumbles instead of as separate lentils. They add fiber and plant protein and stretch 1 lb of beef from 4 servings to 6. Cook them unsalted (or cut back the salt here) since the meat is seasoned on its own. For more ways to use them, see [Lentils in Everything](/blog/stretching-meals-with-lentils/).
+- **Why flax instead of flour:** The regular version uses flour to thicken the sauce. The lentils do most of that work now, and a spoonful of ground flax soaks up the rest of the liquid with no gluten and almost no net carbs.
+- **Less water than the original:** Soft lentils bring their own moisture, so this uses 1/3 cup water instead of 1/2 cup.
+- **Brown or green lentils:** You can use 1 cup (200g) cooked [brown or green lentils](/recipes/brown-green-lentils/) instead. They hold their shape and look more like browned crumbles. Stir them in during the last 3-4 minutes of cooking instead of mixing them into the raw meat, and add an extra 2-3 tbsp water.
+- **More or fewer lentils:** If your household is new to lentils in meat, start with 1/2 cup. Once everyone's used to it, you can go up to 1 1/2 cups with an extra 1 tsp chili powder and a pinch more salt.
+- **Spicy:** Add 1/4 tsp cayenne or a pinch of red pepper flakes with the spices.
+- **Make ahead:** Refrigerate up to 4 days or freeze in portions up to 3 months. Reheat with a splash of water.
+- **Serve it with:** low-carb tortillas, lettuce cups, or over a salad with salsa, cheese, and avocado. Eating it as a taco salad or in lettuce wraps keeps the carbs low.
